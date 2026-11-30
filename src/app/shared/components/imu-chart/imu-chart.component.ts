@@ -52,6 +52,7 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   private activeTrimHandle: 'start' | 'end' | null = null;
   private trimPointerStart: { pointerId: number; x: number; y: number } | null = null;
   private suppressNextClick = false;
+  private hasClickedPlayback = false;
   private trimInteractionCleanups: (() => void)[] = [];
 
   // Biomechanical ISB Guide visibility
@@ -206,6 +207,7 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['readings']) {
+      this.hasClickedPlayback = false;
       this.renderCharts();
     } else if (
       changes['playbackTimeSec'] ||
@@ -261,7 +263,7 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
       trimSelectionEnabled: this.trimSelectionEnabled,
       trimStartTimeSec: this.trimStartTimeSec,
       trimEndTimeSec: this.trimEndTimeSec,
-      playbackTimeSec: this.playbackTimeSec,
+      playbackTimeSec: this.hasClickedPlayback ? this.playbackTimeSec : null,
       isDraggingTrim: this.activeTrimHandle !== null,
     }));
 
@@ -274,7 +276,9 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
         return false;
       },
       onTimeSelected: (timeSec: number) => {
+        this.hasClickedPlayback = true;
         this.timeSelected.emit(timeSec);
+        this.updateCursor();
       },
       onLegendClick: (chart: Chart, index: number, isVisible: boolean) => {
         if (chart === this.chartAccel) {

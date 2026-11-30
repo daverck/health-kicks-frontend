@@ -304,4 +304,35 @@ describe('ImuChartComponent', () => {
     // Destroy should execute without throwing errors
     expect(() => component.ngOnDestroy()).not.toThrow();
   });
+
+  it('should hide playback cursor initially until a chart click selects a timestamp', () => {
+    component.readings = mockImuReadings;
+    component.playbackTimeSec = 0.5;
+    fixture.detectChanges();
+    component.ngOnChanges({
+      readings: new SimpleChange(null, mockImuReadings, true),
+    });
+
+    const chart = (component as unknown as { chartAccel: any }).chartAccel;
+    const xScale = chart.scales['x'];
+    xScale.left = 0;
+    xScale.right = 400;
+    xScale.getValueForPixel = vi.fn(() => 0.4);
+
+    // Initially hidden before first click
+    expect((component as unknown as { hasClickedPlayback: boolean }).hasClickedPlayback).toBeFalse();
+
+    // Simulate click on chart
+    const emitSpy = vi.spyOn(component.timeSelected, 'emit');
+    chart.options.onClick({ native: { clientX: 100 } }, [], chart);
+
+    expect((component as unknown as { hasClickedPlayback: boolean }).hasClickedPlayback).toBeTrue();
+    expect(emitSpy).toHaveBeenCalledWith(0.4);
+
+    // Reset when readings change (e.g. switching sessions)
+    component.ngOnChanges({
+      readings: new SimpleChange(mockImuReadings, [...mockImuReadings], false),
+    });
+    expect((component as unknown as { hasClickedPlayback: boolean }).hasClickedPlayback).toBeFalse();
+  });
 });
