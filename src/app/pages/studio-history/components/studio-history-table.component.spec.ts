@@ -53,35 +53,35 @@ describe('StudioHistoryTableComponent', () => {
     expect(component.inspect.emit).toHaveBeenCalledWith(mockSession);
   });
 
-  it('should render responsive xl:inline labels and aria-labels on inspect and delete action buttons', () => {
+  it('should render responsive 2xl:inline labels and aria-labels on inspect and delete action buttons', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const inspectBtn = compiled.querySelector('#inspect-btn-sess-uuid-1') as HTMLElement;
     const deleteBtn = compiled.querySelector('[data-testid="delete-row-btn-sess-uuid-1"]') as HTMLElement;
 
     expect(inspectBtn).toBeTruthy();
     expect(inspectBtn.getAttribute('aria-label')).toBeTruthy();
-    const inspectLabel = inspectBtn.querySelector('span.hidden.xl\\:inline');
-    expect(inspectLabel).toBeTruthy();
+    const inspectLabel = inspectBtn.querySelector('span.hidden');
+    expect(inspectLabel?.classList.contains('2xl:inline')).toBeTrue();
 
     expect(deleteBtn).toBeTruthy();
     expect(deleteBtn.getAttribute('aria-label')).toBeTruthy();
-    const deleteLabel = deleteBtn.querySelector('span.hidden.xl\\:inline');
-    expect(deleteLabel).toBeTruthy();
+    const deleteLabel = deleteBtn.querySelector('span.hidden');
+    expect(deleteLabel?.classList.contains('2xl:inline')).toBeTrue();
   });
 
-  it('should render responsive xl:inline labels and aria-labels on Status, Mode, and Classification badges', () => {
+  it('should render responsive 2xl:inline labels and aria-labels on Status, Mode, and Classification badges', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const statusBadge = compiled.querySelector('[data-testid="badge-validated"]') as HTMLElement;
     const modeBadge = compiled.querySelector('[data-testid="badge-standard"]') as HTMLElement;
     const classificationBadge = compiled.querySelector('[data-testid="table-badge-edge-ai"]') as HTMLElement;
 
     expect(statusBadge.getAttribute('aria-label')).toBeTruthy();
-    expect(statusBadge.querySelector('span.hidden.xl\\:inline')).toBeTruthy();
+    expect(statusBadge.querySelector('span.hidden')?.classList.contains('2xl:inline')).toBeTrue();
 
     expect(modeBadge.getAttribute('aria-label')).toBeTruthy();
-    expect(modeBadge.querySelector('span.hidden.xl\\:inline')).toBeTruthy();
+    expect(modeBadge.querySelector('span.hidden')?.classList.contains('2xl:inline')).toBeTrue();
 
     expect(classificationBadge.getAttribute('aria-label')).toBeTruthy();
-    expect(classificationBadge.querySelector('span.hidden.xl\\:inline')).toBeTruthy();
+    expect(classificationBadge.querySelector('span.hidden')?.classList.contains('2xl:inline')).toBeTrue();
   });
 });
