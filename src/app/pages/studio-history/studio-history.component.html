@@ -152,6 +152,7 @@
 
   <!-- Sessions Table Container (Visible on desktop screens md+) -->
   <app-studio-history-table
+    class="block"
     [sessions]="sessions()"
     [isLoading]="isLoading()"
     [hasActiveFilters]="hasActiveFilters()"
@@ -196,6 +197,7 @@
   @if (!isLoading() && sessions().length > 0) {
     <!-- Pagination Bar (Responsive for mobile and desktop) -->
     <app-studio-history-pagination
+      class="block"
       [page]="page()"
       [size]="size()"
       [total]="total()"
