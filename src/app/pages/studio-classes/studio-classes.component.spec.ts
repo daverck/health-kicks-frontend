@@ -232,4 +232,22 @@ describe('StudioClassesComponent', () => {
     expect(component.getMatrixCellBgClass(0.96, true)).toContain('bg-emerald-600');
     expect(component.getMatrixCellBgClass(0.04, false)).toContain('bg-red-100');
   });
+
+  it('should toggle model input features explanation panel', () => {
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(component.isFeaturesExpanded()).toBe(false);
+    expect(compiled.querySelector('[data-testid="studio-classes-features-panel"]')).toBeFalsy();
+
+    const toggleBtn = compiled.querySelector('[data-testid="toggle-features-expansion-btn"]') as HTMLButtonElement;
+    expect(toggleBtn).toBeTruthy();
+    toggleBtn.click();
+    fixture.detectChanges();
+
+    expect(component.isFeaturesExpanded()).toBe(true);
+    const featuresPanel = compiled.querySelector('[data-testid="studio-classes-features-panel"]');
+    expect(featuresPanel).toBeTruthy();
+    expect(featuresPanel?.textContent).toContain('orientation_shift_deg');
+    expect(featuresPanel?.textContent).toContain('airborne_samples_count');
+  });
 });

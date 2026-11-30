@@ -30,6 +30,7 @@ export class StudioClassesStore {
   readonly isChartExpanded = signal<boolean>(false);
   readonly isTableExpanded = signal<boolean>(false);
   readonly isMatrixExpanded = signal<boolean>(false);
+  readonly isFeaturesExpanded = signal<boolean>(false);
 
   // Confusion matrix hover state
   readonly hoveredCell = signal<{ trueLabel: string; predLabel: string; value: number } | null>(null);
@@ -164,6 +165,10 @@ export class StudioClassesStore {
 
   toggleMatrixExpansion(): void {
     this.isMatrixExpanded.update((v) => !v);
+  }
+
+  toggleFeaturesExpansion(): void {
+    this.isFeaturesExpanded.update((v) => !v);
   }
 
   toggleTimelineExpansion(): void {

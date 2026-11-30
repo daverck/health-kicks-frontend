@@ -85,6 +85,7 @@ export class StudioClassesComponent implements OnInit {
   readonly isChartExpanded = this.store.isChartExpanded;
   readonly isTableExpanded = this.store.isTableExpanded;
   readonly isMatrixExpanded = this.store.isMatrixExpanded;
+  readonly isFeaturesExpanded = this.store.isFeaturesExpanded;
 
   readonly hoveredCell = this.store.hoveredCell;
 
@@ -175,6 +176,10 @@ export class StudioClassesComponent implements OnInit {
 
   toggleMatrixExpansion(): void {
     this.store.toggleMatrixExpansion();
+  }
+
+  toggleFeaturesExpansion(): void {
+    this.store.toggleFeaturesExpansion();
   }
 
   setHoveredCell(trueLabel: string, predLabel: string, value: number): void {

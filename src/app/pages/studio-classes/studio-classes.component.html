@@ -186,6 +186,99 @@
           (clearHover)="clearHoveredCell()"
         />
       }
+
+      <!-- Model Input Features Explanation Panel (Collapsed by default) -->
+      <div class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 overflow-hidden">
+        <button
+          type="button"
+          (click)="toggleFeaturesExpansion()"
+          data-testid="toggle-features-expansion-btn"
+          class="w-full p-5 flex items-center justify-between text-left hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition focus:outline-none"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-lg">🧬</span>
+            <div>
+              <h2 class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                {{ 'studio_classes.features_title' | translate }}
+              </h2>
+              <p class="text-xs text-gray-500 mt-0.5">
+                {{ 'studio_classes.features_desc' | translate }}
+              </p>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-gray-400 dark:text-gray-500 flex items-center gap-1 shrink-0 ml-3">
+            <span>{{ isFeaturesExpanded() ? ('studio_classes.collapse_chart' | translate) : ('studio_classes.expand_chart' | translate) }}</span>
+            <span class="text-sm transition-transform duration-200" [ngClass]="{ 'rotate-180': isFeaturesExpanded() }">▼</span>
+          </span>
+        </button>
+
+        @if (isFeaturesExpanded()) {
+          <div
+            class="p-5 pt-4 border-t border-gray-100 dark:border-gray-800 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"
+            data-testid="studio-classes-features-panel"
+          >
+            <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 dark:border-gray-700/80 dark:bg-gray-800/40">
+              <h3 class="text-xs font-bold text-gray-900 dark:text-white">
+                {{ 'studio_classes.features_group_magnitude_title' | translate }}
+              </h3>
+              <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                {{ 'studio_classes.features_group_magnitude_desc' | translate }}
+              </p>
+              <p class="mt-2 font-mono text-[11px] text-primary-700 dark:text-primary-300">
+                acc_mag_&#123;max, min, mean, std, peak_to_peak&#125;, gyro_mag_&#123;max, mean, std&#125;
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 dark:border-gray-700/80 dark:bg-gray-800/40">
+              <h3 class="text-xs font-bold text-gray-900 dark:text-white">
+                {{ 'studio_classes.features_group_axes_title' | translate }}
+              </h3>
+              <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                {{ 'studio_classes.features_group_axes_desc' | translate }}
+              </p>
+              <p class="mt-2 font-mono text-[11px] text-primary-700 dark:text-primary-300">
+                &#123;ax, ay, az, gx, gy, gz&#125;_std, &#123;ax, ay, az&#125;_mean
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 dark:border-gray-700/80 dark:bg-gray-800/40">
+              <h3 class="text-xs font-bold text-gray-900 dark:text-white">
+                {{ 'studio_classes.features_group_orientation_title' | translate }}
+              </h3>
+              <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                {{ 'studio_classes.features_group_orientation_desc' | translate }}
+              </p>
+              <p class="mt-2 font-mono text-[11px] text-primary-700 dark:text-primary-300">
+                orientation_shift_deg, az_delta_end_start
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 dark:border-gray-700/80 dark:bg-gray-800/40">
+              <h3 class="text-xs font-bold text-gray-900 dark:text-white">
+                {{ 'studio_classes.features_group_temporal_title' | translate }}
+              </h3>
+              <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                {{ 'studio_classes.features_group_temporal_desc' | translate }}
+              </p>
+              <p class="mt-2 font-mono text-[11px] text-primary-700 dark:text-primary-300">
+                az_half_diff, acc_energy_half_diff, ay_p2p_&#123;first, second&#125;_half, acc_mag_std_tail, gyro_mag_mean_tail
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 dark:border-gray-700/80 dark:bg-gray-800/40">
+              <h3 class="text-xs font-bold text-gray-900 dark:text-white">
+                {{ 'studio_classes.features_group_ballistic_title' | translate }}
+              </h3>
+              <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                {{ 'studio_classes.features_group_ballistic_desc' | translate }}
+              </p>
+              <p class="mt-2 font-mono text-[11px] text-primary-700 dark:text-primary-300">
+                gy_p2p, airborne_samples_count, gyro_mag_max_to_mean
+              </p>
+            </div>
+          </div>
+        }
+      </div>
     </section>
 
     <!-- ============================================================== -->
