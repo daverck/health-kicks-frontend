@@ -69,21 +69,25 @@ pnpm install
 The backend API URL is configured in `src/environments/environment.ts`:
 
 ```ts
-export const environment = {
+// src/environments/environment.local.ts (used by pnpm start:local)
+export const environment: AppEnvironment = {
   production: false,
-  apiUrl: 'https://api.healthkicks.eu',
+  apiUrl: 'http://localhost:8000',
+  mockAuth: false,
+  mockData: false,
 };
 ```
-
-For local backend development, update `apiUrl` to `http://localhost:8000`.
 
 ### Development Server
 
 Run the development server on `http://localhost:4200/`:
 
 ```bash
-pnpm start
-# or: ng serve
+# Connect to local FastAPI backend (http://localhost:8000) with real Google OAuth:
+pnpm start:local
+
+# Offline mock mode (MockAuthService + 14 mocked Studio sessions & IMU readings):
+pnpm start:mock
 ```
 
 The application will automatically reload if you change any source files.
