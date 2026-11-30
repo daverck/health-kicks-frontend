@@ -617,7 +617,7 @@ export const fr = {
     session_unvalidated_error: 'Impossible de repasser la session en attente de validation.',
     trim_session_title: 'Écourter / rogner la session',
     trim_session_btn: 'Écourter la session',
-    trim_preview_help: 'Faites glisser les repères D (début) et F (fin) directement sur les graphiques IMU pour choisir l’intervalle à conserver.',
+    trim_preview_help: 'Faites glisser les repères de début et de fin directement sur les graphiques IMU pour choisir l’intervalle à conserver.',
     trim_frames_kept: 'Trames conservées',
     trim_confirm_title: 'Confirmer le rognage',
     trim_success: 'Session rognée : intervalle {start}–{end} s conservé ({duration} s).',

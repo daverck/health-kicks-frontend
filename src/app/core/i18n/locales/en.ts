@@ -649,7 +649,7 @@ export const en = {
     session_unvalidated_error: 'Could not return the session to pending validation.',
     trim_session_title: 'Shorten / trim session',
     trim_session_btn: 'Trim session',
-    trim_preview_help: 'Drag the S (start) and E (end) markers directly on the IMU charts to select the interval to keep.',
+    trim_preview_help: 'Drag the start and end markers directly on the IMU charts to select the interval to keep.',
     trim_frames_kept: 'Frames kept',
     trim_confirm_title: 'Confirm trim',
     trim_success: 'Session trimmed: kept interval {start}–{end} s ({duration} s).',
