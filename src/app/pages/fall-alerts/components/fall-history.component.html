@@ -431,10 +431,13 @@
                 <button
                   type="button"
                   (click)="onAlertClick(alert.uuid || alert.id)"
-                  class="btn-secondary px-3 py-1 text-xs"
+                  class="btn-secondary inline-flex items-center justify-center gap-1.5 px-2 2xl:px-3 py-1 text-xs"
+                  [title]="'fall_alerts.details_btn' | translate"
+                  [attr.aria-label]="'fall_alerts.details_btn' | translate"
                   data-testid="open-alert-detail-btn"
                 >
-                  {{ 'fall_alerts.details_btn' | translate }}
+                  <span>👁️</span>
+                  <span class="hidden 2xl:inline">{{ 'fall_alerts.details_btn' | translate }}</span>
                 </button>
               </td>
             </tr>

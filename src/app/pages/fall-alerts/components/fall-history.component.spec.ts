@@ -139,4 +139,14 @@ describe('FallHistoryComponent', () => {
     component.onStateSelectChange('ACKNOWLEDGED');
     expect(component.stateChange.emit).toHaveBeenCalledWith('ACKNOWLEDGED');
   });
+
+  it('should render icon and responsive 2xl:inline label on Details button', () => {
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const detailsBtn = compiled.querySelector('table [data-testid="open-alert-detail-btn"]') as HTMLElement;
+    expect(detailsBtn).toBeTruthy();
+    expect(detailsBtn.getAttribute('aria-label')).toBeTruthy();
+    expect(detailsBtn.textContent).toContain('👁️');
+    expect(detailsBtn.querySelector('span.hidden')?.classList.contains('2xl:inline')).toBeTrue();
+  });
 });
