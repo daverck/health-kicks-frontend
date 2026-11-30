@@ -25,7 +25,7 @@
   <!-- Delta metric cards -->
   <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
     <!-- Delta Macro F1 -->
-    <div class="rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3">
+    <div class="rounded-lg bg-gradient-to-b from-primary-50/40 to-white dark:from-gray-900 dark:to-gray-950 border border-primary-100/70 dark:border-gray-800 p-3">
       <span class="text-[11px] uppercase font-semibold text-gray-500">Δ Macro F1</span>
       <p class="text-xl font-extrabold mt-1"
          [class.text-emerald-600]="deltas().deltaF1 >= 0"
@@ -38,7 +38,7 @@
     </div>
 
     <!-- Delta Accuracy -->
-    <div class="rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3">
+    <div class="rounded-lg bg-gradient-to-b from-primary-50/40 to-white dark:from-gray-900 dark:to-gray-950 border border-primary-100/70 dark:border-gray-800 p-3">
       <span class="text-[11px] uppercase font-semibold text-gray-500">Δ Accuracy</span>
       <p class="text-xl font-extrabold mt-1"
          [class.text-emerald-600]="deltas().deltaAccuracy >= 0"
@@ -51,7 +51,7 @@
     </div>
 
     <!-- Delta Flash Footprint -->
-    <div class="rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3">
+    <div class="rounded-lg bg-gradient-to-b from-primary-50/40 to-white dark:from-gray-900 dark:to-gray-950 border border-primary-100/70 dark:border-gray-800 p-3">
       <span class="text-[11px] uppercase font-semibold text-gray-500">Δ Flash Usage</span>
       <p class="text-xl font-extrabold mt-1"
          [class.text-emerald-600]="deltas().deltaFlashPct <= 0"
@@ -64,7 +64,7 @@
     </div>
 
     <!-- Delta RAM Footprint -->
-    <div class="rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3">
+    <div class="rounded-lg bg-gradient-to-b from-primary-50/40 to-white dark:from-gray-900 dark:to-gray-950 border border-primary-100/70 dark:border-gray-800 p-3">
       <span class="text-[11px] uppercase font-semibold text-gray-500">Δ RAM Usage</span>
       <p class="text-xl font-extrabold mt-1"
          [class.text-emerald-600]="deltas().deltaRamPct <= 0"
@@ -78,7 +78,7 @@
   </div>
 
   <!-- Per-class delta table -->
-  <div class="mt-4 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 overflow-hidden">
+  <div class="mt-4 rounded-lg bg-gradient-to-b from-primary-50/40 to-white dark:from-gray-900 dark:to-gray-950 border border-primary-100/70 dark:border-gray-800 overflow-hidden">
     <table class="w-full text-xs text-left">
       <thead class="bg-gray-50 dark:bg-gray-800/80 font-semibold text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-800">
         <tr>

@@ -25,7 +25,7 @@
 
   <!-- Loading State -->
   @if (isLoading()) {
-    <div class="flex items-center justify-center p-12 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800">
+    <div class="flex items-center justify-center p-12 rounded-xl bg-gradient-to-b from-primary-50/40 to-white dark:from-gray-900 dark:to-gray-950 border border-primary-100/70 dark:border-gray-800">
       <div class="flex flex-col items-center gap-3">
         <div class="h-8 w-8 animate-spin rounded-full border-4 border-primary-600 border-t-transparent"></div>
         <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'studio_models.loading' | translate }}</p>
