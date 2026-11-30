@@ -5,13 +5,16 @@
     data-testid="toggle-table-expansion-btn"
     class="w-full p-5 flex items-center justify-between text-left hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition focus:outline-none"
   >
-    <div>
-      <h2 class="text-base font-bold text-gray-900 dark:text-white">
-        {{ 'studio_classes.table_title' | translate }}
-      </h2>
-      <p class="text-xs text-gray-500 mt-0.5">
-        {{ 'studio_classes.table_subtitle' | translate }}
-      </p>
+    <div class="flex items-center gap-3">
+      <span class="text-lg">📋</span>
+      <div>
+        <h2 class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+          {{ 'studio_classes.table_title' | translate }}
+        </h2>
+        <p class="text-xs text-gray-500 mt-0.5">
+          {{ 'studio_classes.table_subtitle' | translate }}
+        </p>
+      </div>
     </div>
     <div class="flex items-center gap-3">
       <span class="text-xs text-gray-500">{{ 'studio_classes.activities_count' | translate: { count: classes().length } }}</span>
