@@ -68,4 +68,20 @@ describe('StudioHistoryTableComponent', () => {
     const deleteLabel = deleteBtn.querySelector('span.hidden.xl\\:inline');
     expect(deleteLabel).toBeTruthy();
   });
+
+  it('should render responsive xl:inline labels and aria-labels on Status, Mode, and Classification badges', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const statusBadge = compiled.querySelector('[data-testid="badge-validated"]') as HTMLElement;
+    const modeBadge = compiled.querySelector('[data-testid="badge-standard"]') as HTMLElement;
+    const classificationBadge = compiled.querySelector('[data-testid="table-badge-edge-ai"]') as HTMLElement;
+
+    expect(statusBadge.getAttribute('aria-label')).toBeTruthy();
+    expect(statusBadge.querySelector('span.hidden.xl\\:inline')).toBeTruthy();
+
+    expect(modeBadge.getAttribute('aria-label')).toBeTruthy();
+    expect(modeBadge.querySelector('span.hidden.xl\\:inline')).toBeTruthy();
+
+    expect(classificationBadge.getAttribute('aria-label')).toBeTruthy();
+    expect(classificationBadge.querySelector('span.hidden.xl\\:inline')).toBeTruthy();
+  });
 });
