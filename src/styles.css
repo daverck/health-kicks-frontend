@@ -26,7 +26,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-700;
   }
   .card {
-    @apply rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900;
+    @apply rounded-2xl border border-primary-100/70 bg-gradient-to-b from-primary-50/40 to-white p-6 shadow-sm dark:border-gray-800 dark:from-gray-900 dark:to-gray-950;
   }
   .input {
     @apply w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-500;
