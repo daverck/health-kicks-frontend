@@ -141,6 +141,50 @@ describe('ImuChartConfigFactory', () => {
       expect(fillTextSpy).toHaveBeenCalledWith('D', 100, 8);
       expect(fillTextSpy).toHaveBeenCalledWith('F', 300, 8);
     });
+
+    it('should clamp right trim handle F to xScale.right when duration_sec slightly exceeds last sample offset', () => {
+      const fillTextSpy = vi.fn();
+      const mockCtx = {
+        save: vi.fn(),
+        restore: vi.fn(),
+        beginPath: vi.fn(),
+        moveTo: vi.fn(),
+        lineTo: vi.fn(),
+        setLineDash: vi.fn(),
+        stroke: vi.fn(),
+        arc: vi.fn(),
+        fill: vi.fn(),
+        fillRect: vi.fn(),
+        fillText: fillTextSpy,
+      } as unknown as CanvasRenderingContext2D;
+
+      const plugin = createPlaybackCursorPlugin(() => ({
+        trimSelectionEnabled: true,
+        trimStartTimeSec: 0,
+        trimEndTimeSec: 12.0,
+        playbackTimeSec: 12.0,
+      }));
+
+      const mockChart = {
+        scales: {
+          x: {
+            left: 0,
+            right: 500,
+            getPixelForValue: vi.fn((val: number) => (val / 11.95) * 500),
+          },
+          y: {
+            top: 0,
+            bottom: 200,
+          },
+        },
+        ctx: mockCtx,
+      } as unknown as Chart;
+
+      (plugin.afterDraw as any)(mockChart);
+
+      expect(fillTextSpy).toHaveBeenCalledWith('D', 0, 8);
+      expect(fillTextSpy).toHaveBeenCalledWith('F', 500, 8);
+    });
   });
 
   describe('createAccelChartConfig', () => {

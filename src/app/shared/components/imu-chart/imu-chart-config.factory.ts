@@ -151,7 +151,6 @@ export function createPlaybackCursorPlugin(
       ) => {
         if (timeSec === null) return;
         const rawXPixel = xScale.getPixelForValue(timeSec);
-        if (rawXPixel < xScale.left - 1 || rawXPixel > xScale.right + 1) return;
         const xPixel = Math.min(Math.max(rawXPixel, xScale.left), xScale.right);
 
         ctx.save();
