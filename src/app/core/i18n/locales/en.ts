@@ -97,6 +97,8 @@ export const en = {
     cta_start: 'Get Started Free',
     cta_dashboard: 'Go to Dashboard →',
     cta_discover: 'Discover the Clip ↓',
+    cta_download_apk: 'Download Android APK',
+    cta_download_apk_hint: 'Direct signed install (Android 10+)',
     mockup_fall: 'Fall Detected',
     mockup_vibration: 'Vibration Sent · 250 ms',
     mockup_clip: 'Universal Shoelace Clip',

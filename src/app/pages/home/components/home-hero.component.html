@@ -49,6 +49,20 @@
           {{ 'home.cta_discover' | translate }}
         </a>
       </div>
+
+      <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+        <a
+          [href]="androidApkUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="home-download-apk-link"
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white/80 px-3.5 py-2 font-semibold text-gray-700 shadow-2xs transition hover:border-primary-300 hover:text-primary-700 dark:border-gray-800 dark:bg-gray-900/80 dark:text-gray-200 dark:hover:border-primary-700 dark:hover:text-primary-300"
+        >
+          <span>🤖</span>
+          <span>{{ 'home.cta_download_apk' | translate }}</span>
+        </a>
+        <span>{{ 'home.cta_download_apk_hint' | translate }}</span>
+      </div>
     </div>
 
     <!-- Hero Visuals Container with 3-in-1 Switcher -->

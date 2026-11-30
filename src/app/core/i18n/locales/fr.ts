@@ -97,6 +97,8 @@ export const fr = {
     cta_start: 'Commencer gratuitement',
     cta_dashboard: 'Accéder à mon espace →',
     cta_discover: 'Découvrir le boîtier ↓',
+    cta_download_apk: 'Télécharger l’APK Android',
+    cta_download_apk_hint: 'Installation directe signée (Android 10+)',
     mockup_fall: 'Chute détectée',
     mockup_vibration: 'Vibration envoyée · 250 ms',
     mockup_clip: 'Fixation lacets universelle',

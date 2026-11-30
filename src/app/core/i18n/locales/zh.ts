@@ -50,6 +50,8 @@ export const zh = {
     cta_start: '免费开启体验',
     cta_dashboard: '前往控制台 →',
     cta_discover: '了解鞋夹设备 ↓',
+    cta_download_apk: '下载 Android APK',
+    cta_download_apk_hint: '官方签名安装包直装 (Android 10+)',
     mockup_fall: '已检测到跌倒',
     mockup_vibration: '振动已发送 · 250 ms',
     mockup_clip: '通用鞋带扣夹',

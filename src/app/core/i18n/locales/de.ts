@@ -50,6 +50,8 @@ export const de = {
     cta_start: 'Kostenlos starten',
     cta_dashboard: 'Zum Dashboard →',
     cta_discover: 'Clip entdecken ↓',
+    cta_download_apk: 'Android-APK herunterladen',
+    cta_download_apk_hint: 'Direkte signierte Installation (Android 10+)',
     mockup_fall: 'Sturz erkannt',
     mockup_vibration: 'Vibration gesendet · 250 ms',
     mockup_clip: 'Universeller Schnürsenkel-Clip',

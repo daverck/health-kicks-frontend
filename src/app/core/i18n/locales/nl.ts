@@ -50,6 +50,8 @@ export const nl = {
     cta_start: 'Gratis beginnen',
     cta_dashboard: 'Naar ledenruimte →',
     cta_discover: 'Ontdek de clip ↓',
+    cta_download_apk: 'Android-APK downloaden',
+    cta_download_apk_hint: 'Directe ondertekende installatie (Android 10+)',
     mockup_fall: 'Val gedetecteerd',
     mockup_vibration: 'Trilling verzonden · 250 ms',
     mockup_clip: 'Universele veterbevestiging',

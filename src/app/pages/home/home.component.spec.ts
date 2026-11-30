@@ -222,4 +222,13 @@ describe('HomeComponent', () => {
     expect(protoImg2.src).toContain('/images/screenshots/prototype_2_esp32_breadboard.avif');
     expect(protoSection?.textContent).toContain('composants ont été directement fixés à la colle époxy');
   });
+
+  it('should render the Android APK download link in the hero section', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const apkLink = compiled.querySelector('[data-testid="home-download-apk-link"]') as HTMLAnchorElement;
+    expect(apkLink).toBeTruthy();
+    expect(apkLink.getAttribute('href')).toBe(
+      'https://github.com/daverck/health-kicks-mobile/releases/latest/download/healthkicks-mobile.apk'
+    );
+  });
 });

@@ -50,6 +50,8 @@ export const ar = {
     cta_start: 'ابدأ مجانًا',
     cta_dashboard: 'الانتقال إلى لوحة التحكم ←',
     cta_discover: 'اكتشف الجهاز المشبك ↓',
+    cta_download_apk: 'تحميل تطبيق أندرويد (APK)',
+    cta_download_apk_hint: 'تثبيت مباشر موقّع (Android 10+)',
     mockup_fall: 'تم اكتشاف سقوط',
     mockup_vibration: 'تم إرسال اهتزاز · 250 مللي ثانية',
     mockup_clip: 'تثبيت عالمي على الأربطة',

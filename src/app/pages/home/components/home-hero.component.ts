@@ -15,6 +15,8 @@ export class HomeHeroComponent implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private timerId: ReturnType<typeof setInterval> | null = null;
   readonly autoAdvanceIntervalMs = 4000;
+  readonly androidApkUrl =
+    'https://github.com/daverck/health-kicks-mobile/releases/latest/download/healthkicks-mobile.apk';
 
   readonly isAuthenticated = input.required<boolean>();
   readonly showWordplay = input.required<boolean>();

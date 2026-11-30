@@ -50,6 +50,8 @@ export const es = {
     cta_start: 'Comenzar gratis',
     cta_dashboard: 'Ir al panel de control →',
     cta_discover: 'Descubrir el dispositivo ↓',
+    cta_download_apk: 'Descargar APK de Android',
+    cta_download_apk_hint: 'Instalación directa firmada (Android 10+)',
     mockup_fall: 'Caída detectada',
     mockup_vibration: 'Vibración enviada · 250 ms',
     mockup_clip: 'Fijación universal a cordones',
