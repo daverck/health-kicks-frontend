@@ -52,4 +52,20 @@ describe('StudioHistoryTableComponent', () => {
     inspectBtn.click();
     expect(component.inspect.emit).toHaveBeenCalledWith(mockSession);
   });
+
+  it('should render responsive xl:inline labels and aria-labels on inspect and delete action buttons', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const inspectBtn = compiled.querySelector('#inspect-btn-sess-uuid-1') as HTMLElement;
+    const deleteBtn = compiled.querySelector('[data-testid="delete-row-btn-sess-uuid-1"]') as HTMLElement;
+
+    expect(inspectBtn).toBeTruthy();
+    expect(inspectBtn.getAttribute('aria-label')).toBeTruthy();
+    const inspectLabel = inspectBtn.querySelector('span.hidden.xl\\:inline');
+    expect(inspectLabel).toBeTruthy();
+
+    expect(deleteBtn).toBeTruthy();
+    expect(deleteBtn.getAttribute('aria-label')).toBeTruthy();
+    const deleteLabel = deleteBtn.querySelector('span.hidden.xl\\:inline');
+    expect(deleteLabel).toBeTruthy();
+  });
 });
