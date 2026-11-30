@@ -46,7 +46,9 @@ describe('AppFooterComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('[data-testid="app-footer-compact"]')).toBeTruthy();
+    const compactFooter = compiled.querySelector('[data-testid="app-footer-compact"]') as HTMLElement;
+    expect(compactFooter).toBeTruthy();
+    expect(compactFooter.querySelector('div')?.classList.contains('justify-center')).toBeTrue();
     expect(compiled.querySelector('[data-testid="app-footer-full"]')).toBeFalsy();
 
     const termsLink = compiled.querySelector('[data-testid="compact-footer-link-terms"]');
@@ -54,7 +56,7 @@ describe('AppFooterComponent', () => {
     const statusBadge = compiled.querySelector('[data-testid="compact-footer-status-badge"]');
 
     expect(termsLink).toBeTruthy();
-    expect(githubLink?.getAttribute('href')).toBe('https://github.com/daverck/health-kicks-ecosystem');
+    expect(githubLink).toBeFalsy();
     expect(statusBadge).toBeFalsy();
   });
 });
