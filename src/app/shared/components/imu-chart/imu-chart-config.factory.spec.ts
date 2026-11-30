@@ -174,6 +174,9 @@ describe('ImuChartConfigFactory', () => {
       expect(mag.hidden).toBe(true);
 
       expect((config.options?.scales as any)?.y?.title?.text).toBe('Accélération (g)');
+      expect((config.options?.scales as any)?.x?.bounds).toBe('data');
+      expect((config.options?.layout as any)?.padding?.right).toBeGreaterThanOrEqual(12);
+      expect((config.options?.layout as any)?.padding?.left).toBeGreaterThanOrEqual(10);
     });
   });
 

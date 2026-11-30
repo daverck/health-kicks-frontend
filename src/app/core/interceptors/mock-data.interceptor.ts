@@ -63,11 +63,14 @@ export const mockDataInterceptor: HttpInterceptorFn = (req, next) => {
         uuid: sessionId,
         device_id: 'hk-device-0001',
         label: 'walk',
+        duration_sec: 5.0,
       };
+      const targetSamples = Math.min(300, Math.max(20, Math.round((session.duration_sec ?? 3.0) * 20)));
       const readingsResponse = generateMockSessionReadings(
         session.uuid,
         session.device_id,
-        session.label
+        session.label,
+        targetSamples
       );
       return of(new HttpResponse({ status: 200, body: readingsResponse }));
     }

@@ -127,8 +127,14 @@ export function createPlaybackCursorPlugin(
         state.trimStartTimeSec !== null &&
         state.trimEndTimeSec !== null
       ) {
-        const startPixel = xScale.getPixelForValue(state.trimStartTimeSec);
-        const endPixel = xScale.getPixelForValue(state.trimEndTimeSec);
+        const startPixel = Math.min(
+          Math.max(xScale.getPixelForValue(state.trimStartTimeSec), xScale.left),
+          xScale.right
+        );
+        const endPixel = Math.min(
+          Math.max(xScale.getPixelForValue(state.trimEndTimeSec), xScale.left),
+          xScale.right
+        );
         ctx.save();
         ctx.fillStyle = 'rgba(107, 114, 128, 0.12)';
         ctx.fillRect(xScale.left, yScale.top, startPixel - xScale.left, yScale.bottom - yScale.top);
@@ -144,8 +150,9 @@ export function createPlaybackCursorPlugin(
         label?: string
       ) => {
         if (timeSec === null) return;
-        const xPixel = xScale.getPixelForValue(timeSec);
-        if (xPixel < xScale.left || xPixel > xScale.right) return;
+        const rawXPixel = xScale.getPixelForValue(timeSec);
+        if (rawXPixel < xScale.left - 1 || rawXPixel > xScale.right + 1) return;
+        const xPixel = Math.min(Math.max(rawXPixel, xScale.left), xScale.right);
 
         ctx.save();
         ctx.beginPath();
@@ -193,6 +200,12 @@ function createCommonOptions(callbacks: ImuChartCallbacks) {
     responsive: true,
     maintainAspectRatio: false,
     animation: false as const,
+    layout: {
+      padding: {
+        left: 10,
+        right: 12,
+      },
+    },
     elements: {
       point: {
         radius: 0,
@@ -251,6 +264,7 @@ function createCommonOptions(callbacks: ImuChartCallbacks) {
     scales: {
       x: {
         type: 'linear' as const,
+        bounds: 'data' as const,
         title: {
           display: true,
           text: 'Temps écoulé (s)',
