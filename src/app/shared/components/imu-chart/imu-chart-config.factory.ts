@@ -147,7 +147,7 @@ export function createPlaybackCursorPlugin(
         color: string,
         lineWidth: number,
         lineDash: number[],
-        label?: string
+        isTrimHandle = false
       ) => {
         if (timeSec === null) return;
         const rawXPixel = xScale.getPixelForValue(timeSec);
@@ -161,32 +161,32 @@ export function createPlaybackCursorPlugin(
         ctx.strokeStyle = color;
         ctx.setLineDash(lineDash);
         ctx.stroke();
-        if (state.trimSelectionEnabled && label) {
+
+        if (state.trimSelectionEnabled && isTrimHandle) {
+          const handleRadius = 5.5;
+          const handleOffsets = [yScale.top - handleRadius, yScale.bottom + handleRadius];
+          for (const yCenter of handleOffsets) {
+            ctx.beginPath();
+            ctx.arc(xPixel, yCenter, handleRadius, 0, 2 * Math.PI);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.setLineDash([]);
+            ctx.strokeStyle = color;
+            ctx.stroke();
+          }
+        } else {
           ctx.beginPath();
-          ctx.arc(xPixel, yScale.top + 8, 7, 0, 2 * Math.PI);
-          ctx.fillStyle = '#ffffff';
-          ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = color;
-          ctx.stroke();
-          ctx.fillStyle = color;
-          ctx.font = 'bold 9px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(label, xPixel, yScale.top + 8);
-        }
-        if (!state.trimSelectionEnabled || !label) {
-          ctx.beginPath();
-          ctx.arc(xPixel, yScale.top + 3, 4.5, 0, 2 * Math.PI);
+          ctx.arc(xPixel, yScale.top - 4, 4, 0, 2 * Math.PI);
           ctx.fillStyle = color;
           ctx.fill();
         }
         ctx.restore();
       };
 
-      drawMarker(state.trimStartTimeSec, '#059669', 2.5, [], 'D');
-      drawMarker(state.trimEndTimeSec, '#e11d48', 2.5, [], 'F');
-      drawMarker(state.playbackTimeSec, '#0284c7', 1.5, [4, 4]);
+      drawMarker(state.trimStartTimeSec, '#059669', 2.5, [], true);
+      drawMarker(state.trimEndTimeSec, '#e11d48', 2.5, [], true);
+      drawMarker(state.playbackTimeSec, '#0284c7', 1.5, [4, 4], false);
     },
   };
 }
@@ -270,6 +270,7 @@ function createCommonOptions(callbacks: ImuChartCallbacks) {
           font: { size: 11 },
         },
         ticks: {
+          padding: 8,
           callback: (val: string | number) => `${Number(val).toFixed(1)}s`,
         },
       },

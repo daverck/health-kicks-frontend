@@ -126,7 +126,7 @@ describe('ImuChartConfigFactory', () => {
             getPixelForValue: vi.fn((val: number) => val * 100),
           },
           y: {
-            top: 0,
+            top: 20,
             bottom: 200,
           },
         },
@@ -137,13 +137,17 @@ describe('ImuChartConfigFactory', () => {
 
       // Shaded rectangles drawn for trim
       expect(fillRectSpy).toHaveBeenCalledTimes(2);
-      // Trim labels D and F rendered
-      expect(fillTextSpy).toHaveBeenCalledWith('D', 100, 8);
-      expect(fillTextSpy).toHaveBeenCalledWith('F', 300, 8);
+      // No language-specific letters rendered inside handles
+      expect(fillTextSpy).not.toHaveBeenCalled();
+      // Top and bottom outer circles drawn for start (x=100) and end (x=300)
+      expect(arcSpy).toHaveBeenCalledWith(100, 14.5, 5.5, 0, 2 * Math.PI);
+      expect(arcSpy).toHaveBeenCalledWith(100, 205.5, 5.5, 0, 2 * Math.PI);
+      expect(arcSpy).toHaveBeenCalledWith(300, 14.5, 5.5, 0, 2 * Math.PI);
+      expect(arcSpy).toHaveBeenCalledWith(300, 205.5, 5.5, 0, 2 * Math.PI);
     });
 
-    it('should clamp right trim handle F to xScale.right when duration_sec slightly exceeds last sample offset', () => {
-      const fillTextSpy = vi.fn();
+    it('should clamp right trim handle to xScale.right when duration_sec slightly exceeds last sample offset', () => {
+      const arcSpy = vi.fn();
       const mockCtx = {
         save: vi.fn(),
         restore: vi.fn(),
@@ -152,10 +156,9 @@ describe('ImuChartConfigFactory', () => {
         lineTo: vi.fn(),
         setLineDash: vi.fn(),
         stroke: vi.fn(),
-        arc: vi.fn(),
+        arc: arcSpy,
         fill: vi.fn(),
         fillRect: vi.fn(),
-        fillText: fillTextSpy,
       } as unknown as CanvasRenderingContext2D;
 
       const plugin = createPlaybackCursorPlugin(() => ({
@@ -173,7 +176,7 @@ describe('ImuChartConfigFactory', () => {
             getPixelForValue: vi.fn((val: number) => (val / 11.95) * 500),
           },
           y: {
-            top: 0,
+            top: 20,
             bottom: 200,
           },
         },
@@ -182,8 +185,10 @@ describe('ImuChartConfigFactory', () => {
 
       (plugin.afterDraw as any)(mockChart);
 
-      expect(fillTextSpy).toHaveBeenCalledWith('D', 0, 8);
-      expect(fillTextSpy).toHaveBeenCalledWith('F', 500, 8);
+      expect(arcSpy).toHaveBeenCalledWith(0, 14.5, 5.5, 0, 2 * Math.PI);
+      expect(arcSpy).toHaveBeenCalledWith(0, 205.5, 5.5, 0, 2 * Math.PI);
+      expect(arcSpy).toHaveBeenCalledWith(500, 14.5, 5.5, 0, 2 * Math.PI);
+      expect(arcSpy).toHaveBeenCalledWith(500, 205.5, 5.5, 0, 2 * Math.PI);
     });
   });
 
