@@ -44,4 +44,36 @@ describe('StudioCustomActivityCardComponent', () => {
     clearBtn.click();
     expect(component.clearLabel.emit).toHaveBeenCalled();
   });
+
+  it('should not show class limit warning when totalClassesCount is below 256', () => {
+    component.totalClassesCount = 255;
+    component.maxClassesLimit = 256;
+    component.isActive = true;
+    fixture.detectChanges();
+
+    const warning = fixture.nativeElement.querySelector('[data-testid="custom-label-class-limit-warning"]');
+    expect(warning).toBeFalsy();
+  });
+
+  it('should show class limit warning when 256 classes limit is reached and creating an activity', () => {
+    component.totalClassesCount = 256;
+    component.maxClassesLimit = 256;
+    component.isActive = true;
+    fixture.detectChanges();
+
+    const warning = fixture.nativeElement.querySelector('[data-testid="custom-label-class-limit-warning"]') as HTMLElement;
+    expect(warning).toBeTruthy();
+    expect(warning.textContent).toContain('256');
+  });
+
+  it('should hide class limit warning when card is inactive and customLabel is empty', () => {
+    component.totalClassesCount = 256;
+    component.maxClassesLimit = 256;
+    component.isActive = false;
+    component.customLabel = '';
+    fixture.detectChanges();
+
+    const warning = fixture.nativeElement.querySelector('[data-testid="custom-label-class-limit-warning"]');
+    expect(warning).toBeFalsy();
+  });
 });

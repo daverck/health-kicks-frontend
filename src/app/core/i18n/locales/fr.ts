@@ -436,6 +436,7 @@ export const fr = {
     step1_desc: 'Choisissez le type d’activité ou d’incident simulé pour étiqueter l’enregistrement dans la base télémétrique.',
     show_all_activities: 'Afficher les {count} activités (+{hidden} autres)',
     show_fewer_activities: 'Afficher moins d’activités',
+    custom_label_class_limit_warning: 'Limite de classes atteinte ({count}/{max}) : le modèle Edge AI actuel ne supporte pas plus de {max} classes différentes.',
     custom_label: 'Label personnalisé',
     custom_label_desc: 'Mouvement libre ou incident spécifique',
     custom_label_placeholder: 'ex: danse, pivot_rapide, saut...',

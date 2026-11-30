@@ -104,5 +104,15 @@
         <span>🧪</span> {{ 'studio.label_experimental_badge' | translate }}
       </span>
     }
+
+    @if (isClassLimitReached) {
+      <p
+        class="mt-1.5 rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-[10px] leading-tight font-medium text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300 text-center"
+        data-testid="custom-label-class-limit-warning"
+        role="alert"
+      >
+        ⚠️ {{ 'studio.custom_label_class_limit_warning' | translate:{ count: totalClassesCount, max: maxClassesLimit } }}
+      </p>
+    }
   </div>
 </div>

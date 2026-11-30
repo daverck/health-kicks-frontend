@@ -284,6 +284,7 @@ export const nl = {
     step1_desc: 'Kies het type activiteit of incident om de telemetrie-opname van een label te voorzien.',
     show_all_activities: 'Alle {count} activiteiten tonen (+{hidden} meer)',
     show_fewer_activities: 'Minder activiteiten tonen',
+    custom_label_class_limit_warning: 'Klasselimiet bereikt ({count}/{max}): het huidige Edge AI-model ondersteunt niet meer dan {max} verschillende klassen.',
     custom_label: 'Aangepaste activiteit',
     custom_label_desc: 'Vrije beweging of specifiek scenario',
     custom_label_placeholder: 'bijv. dans, snelle_draai, sprong...',

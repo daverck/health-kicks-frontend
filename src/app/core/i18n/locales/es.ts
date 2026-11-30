@@ -284,6 +284,7 @@ export const es = {
     step1_desc: 'Elija el tipo de actividad o incidente simulado para etiquetar el registro telemétrico.',
     show_all_activities: 'Mostrar las {count} actividades (+{hidden} más)',
     show_fewer_activities: 'Mostrar menos actividades',
+    custom_label_class_limit_warning: 'Límite de clases alcanzado ({count}/{max}): el modelo Edge AI actual no admite más de {max} clases diferentes.',
     custom_label: 'Actividad personalizada',
     custom_label_desc: 'Movimiento libre o escenario específico',
     custom_label_placeholder: 'ej: baile, giro_rápido, salto...',

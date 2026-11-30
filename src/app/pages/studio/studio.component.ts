@@ -114,6 +114,7 @@ export class StudioComponent implements OnInit, OnDestroy {
 
   readonly targetPerClass = this.store.targetPerClass;
   readonly defaultVisibleActivitiesCount = this.store.defaultVisibleActivitiesCount;
+  readonly maxEdgeAiClasses = this.store.maxEdgeAiClasses;
   readonly showAllActivities = this.store.showAllActivities;
   readonly availableActivities = this.store.availableActivities;
   readonly visibleActivities = this.store.visibleActivities;

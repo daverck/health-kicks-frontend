@@ -284,6 +284,7 @@ export const de = {
     step1_desc: 'Wählen Sie die simulierte Aktivität oder Sturzart, um die Telemetrie-Aufnahme in der Datenbank zu kennzeichnen.',
     show_all_activities: 'Alle {count} Aktivitäten anzeigen (+{hidden} weitere)',
     show_fewer_activities: 'Weniger Aktivitäten anzeigen',
+    custom_label_class_limit_warning: 'Klassenlimit erreicht ({count}/{max}): Das aktuelle Edge-AI-Modell unterstützt nicht mehr als {max} verschiedene Klassen.',
     custom_label: 'Benutzerdefinierte Aktivität',
     custom_label_desc: 'Freie Bewegung oder spezifisches Szenario',
     custom_label_placeholder: 'z.B.: Tanz, schnelle_Drehung, Sprung...',

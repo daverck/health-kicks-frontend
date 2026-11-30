@@ -284,6 +284,7 @@ export const ar = {
     step1_desc: 'اختر نوع النشاط أو حادث السقوط المحاكى لتصنيف التسجيل في قاعدة البيانات.',
     show_all_activities: 'عرض جميع الأنشطة ({count}) (+{hidden} إضافية)',
     show_fewer_activities: 'عرض أنشطة أقل',
+    custom_label_class_limit_warning: 'تم بلوغ حد الفئات ({count}/{max}): لا يدعم نموذج Edge AI الحالي أكثر من {max} فئة مختلفة.',
     custom_label: 'نشاط مخصص',
     custom_label_desc: 'حركة حرة أو سيناريو محدد',
     custom_label_placeholder: 'مثال: رقص، دوران_سريع، قفز...',

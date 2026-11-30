@@ -284,6 +284,7 @@ export const zh = {
     step1_desc: '选择模拟活动或摔倒类型，为时序数据库中的记录添加动作标签。',
     show_all_activities: '显示全部 {count} 项活动（还有 {hidden} 项）',
     show_fewer_activities: '收起部分活动',
+    custom_label_class_limit_warning: '已达到类别上限（{count}/{max}）：当前 Edge AI 模型不支持超过 {max} 个不同类别。',
     custom_label: '自定义活动',
     custom_label_desc: '自定义自由动作或特定场景',
     custom_label_placeholder: '例如：跳舞, 快速转身, 跳跃...',

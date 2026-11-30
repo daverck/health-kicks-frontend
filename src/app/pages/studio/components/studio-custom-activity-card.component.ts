@@ -19,11 +19,20 @@ export class StudioCustomActivityCardComponent {
   @Input({ required: true }) isCustomStudioLabel = false;
   @Input({ required: true }) count = 0;
   @Input({ required: true }) targetPerClass = 25;
+  @Input() totalClassesCount = 0;
+  @Input() maxClassesLimit = 256;
 
   @Output() cardClick = new EventEmitter<void>();
   @Output() customLabelChange = new EventEmitter<string>();
   @Output() clearLabel = new EventEmitter<MouseEvent>();
   @Output() inputFocus = new EventEmitter<boolean>();
+
+  get isClassLimitReached(): boolean {
+    return (
+      this.totalClassesCount >= this.maxClassesLimit &&
+      (this.isActive || this.customLabel.trim().length > 0)
+    );
+  }
 
   focusInput(): void {
     this.inputEl()?.nativeElement.focus();

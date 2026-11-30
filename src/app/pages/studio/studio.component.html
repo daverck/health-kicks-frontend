@@ -85,6 +85,8 @@
             [isCustomStudioLabel]="isCustomStudioLabel(effectiveLabel())"
             [count]="getCountForLabel(effectiveLabel())"
             [targetPerClass]="targetPerClass"
+            [totalClassesCount]="availableActivities().length"
+            [maxClassesLimit]="maxEdgeAiClasses"
             (cardClick)="selectCustomCard()"
             (customLabelChange)="onCustomLabelChange($event)"
             (clearLabel)="clearCustomLabel($event)"

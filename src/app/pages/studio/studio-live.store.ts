@@ -33,6 +33,7 @@ export class StudioLiveStore {
 
   readonly predefinedLabels = PREDEFINED_LABELS;
   readonly defaultVisibleActivitiesCount = 9;
+  readonly maxEdgeAiClasses = 256;
   readonly targetPerClass = 25;
   readonly showAllActivities = signal<boolean>(false);
 
