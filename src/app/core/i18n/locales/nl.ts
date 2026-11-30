@@ -282,6 +282,8 @@ export const nl = {
     locked_tooltip: 'Vergrendeld tijdens opname',
     step1_title: '1. Selectie van beweging / scenario',
     step1_desc: 'Kies het type activiteit of incident om de telemetrie-opname van een label te voorzien.',
+    show_all_activities: 'Alle {count} activiteiten tonen (+{hidden} meer)',
+    show_fewer_activities: 'Minder activiteiten tonen',
     custom_label: 'Aangepaste activiteit',
     custom_label_desc: 'Vrije beweging of specifiek scenario',
     custom_label_placeholder: 'bijv. dans, snelle_draai, sprong...',

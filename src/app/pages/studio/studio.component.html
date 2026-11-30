@@ -66,29 +66,17 @@
         <app-studio-coverage-summary
           [totalSessions]="datasetStats().total_sessions"
           [classesReachingTarget]="classesReachingTarget()"
-          [totalPredefinedClasses]="predefinedLabels.length"
+          [totalPredefinedClasses]="availableActivities().length"
           [targetPerClass]="targetPerClass"
           [isLoadingStats]="isLoadingStats()"
         />
 
         <!-- Touch Grid with Label Count Badges -->
-        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5">
-          @for (label of predefinedLabels; track label.id) {
-            <app-studio-activity-card
-              [label]="label"
-              [isSelected]="selectedLabel() === label.id && !customLabel()"
-              [isEdgeAi]="isEdgeAiActivity(label.id)"
-              [totalCount]="getCountForLabel(label.id)"
-              [validatedCount]="getValidatedCountForLabel(label.id)"
-              [pendingCount]="getPendingCountForLabel(label.id)"
-              [targetPerClass]="targetPerClass"
-              (selectActivity)="selectLabel($event)"
-              (filterValidated)="navigateToHistoryWithFilter($event.event, $event.labelId, true)"
-              (filterPending)="navigateToHistoryWithFilter($event.event, $event.labelId, false)"
-            />
-          }
-
-          <!-- Custom Activity Card -->
+        <div
+          class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5"
+          data-testid="studio-activity-grid"
+        >
+          <!-- Custom Activity Card (First) -->
           <app-studio-custom-activity-card
             #customCard
             [isActive]="isCustomCardActive()"
@@ -102,7 +90,39 @@
             (clearLabel)="clearCustomLabel($event)"
             (inputFocus)="isCustomInputFocused.set($event)"
           />
+
+          @for (label of visibleActivities(); track label.id) {
+            <app-studio-activity-card
+              [label]="label"
+              [isSelected]="selectedLabel() === label.id && !customLabel()"
+              [isEdgeAi]="isEdgeAiActivity(label.id)"
+              [totalCount]="getCountForLabel(label.id)"
+              [validatedCount]="getValidatedCountForLabel(label.id)"
+              [pendingCount]="getPendingCountForLabel(label.id)"
+              [targetPerClass]="targetPerClass"
+              (selectActivity)="selectLabel($event)"
+              (filterValidated)="navigateToHistoryWithFilter($event.event, $event.labelId, true)"
+              (filterPending)="navigateToHistoryWithFilter($event.event, $event.labelId, false)"
+            />
+          }
         </div>
+
+        @if (availableActivities().length > defaultVisibleActivitiesCount) {
+          <div class="mt-4 flex justify-center">
+            <button
+              type="button"
+              data-testid="studio-toggle-all-activities"
+              (click)="toggleShowAllActivities()"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+            >
+              @if (showAllActivities()) {
+                {{ 'studio.show_fewer_activities' | translate }}
+              } @else {
+                {{ 'studio.show_all_activities' | translate:{ count: availableActivities().length, hidden: hiddenActivitiesCount() } }}
+              }
+            </button>
+          </div>
+        }
       </div>
 
       <!-- Action Button -->

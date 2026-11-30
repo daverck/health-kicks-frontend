@@ -282,6 +282,8 @@ export const de = {
     locked_tooltip: 'Während der Aufnahme gesperrt',
     step1_title: '1. Auswahl der Bewegung / des Szenarios',
     step1_desc: 'Wählen Sie die simulierte Aktivität oder Sturzart, um die Telemetrie-Aufnahme in der Datenbank zu kennzeichnen.',
+    show_all_activities: 'Alle {count} Aktivitäten anzeigen (+{hidden} weitere)',
+    show_fewer_activities: 'Weniger Aktivitäten anzeigen',
     custom_label: 'Benutzerdefinierte Aktivität',
     custom_label_desc: 'Freie Bewegung oder spezifisches Szenario',
     custom_label_placeholder: 'z.B.: Tanz, schnelle_Drehung, Sprung...',

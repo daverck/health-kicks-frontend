@@ -478,9 +478,9 @@ describe('StudioComponent', () => {
     expect(summaryBanner).toBeTruthy();
     expect(summaryBanner?.textContent).toContain('80');
 
-    // Verify exact count chip inside the card
+    // Verify exact count chip inside the card (limited to default visible activities initially)
     const exactCountChips = compiled.querySelectorAll('.label-exact-count');
-    expect(exactCountChips.length).toBe(component.predefinedLabels.length);
+    expect(exactCountChips.length).toBe(component.defaultVisibleActivitiesCount);
 
     // First label is 'walk' with count 28 (>= 25, green styling with exact count / 25)
     expect(exactCountChips[0].textContent).toContain('28');
@@ -653,6 +653,69 @@ describe('StudioComponent', () => {
       expect(component.selectedLabel()).toBe('sit_down');
       expect(component.customLabel()).toBe('');
       expect(component.effectiveLabel()).toBe('sit_down');
+    });
+  });
+
+  describe('Activity Grid Ordering & Dynamic Limit', () => {
+    it('should place the custom label card first in the grid and limit visible activities by default', () => {
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const grid = compiled.querySelector('[data-testid="studio-activity-grid"]');
+      expect(grid).toBeTruthy();
+
+      expect(grid?.firstElementChild?.tagName.toLowerCase()).toBe('app-studio-custom-activity-card');
+
+      const activityCards = compiled.querySelectorAll('app-studio-activity-card');
+      expect(activityCards.length).toBe(component.defaultVisibleActivitiesCount);
+      expect(component.defaultVisibleActivitiesCount).toBe(9);
+    });
+
+    it('should dynamically include extra DB labels from stats.by_label and toggle all activities', () => {
+      studioServiceSpy.getStudioStats.and.returnValue(
+        of({
+          ...mockStudioDatasetStats,
+          by_label: {
+            ...mockStudioDatasetStats.by_label,
+            moonwalk: 4,
+          },
+        })
+      );
+
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+
+      const expectedUniqueCount = new Set([
+        ...component.predefinedLabels.map((l) => l.id),
+        ...(mockStudioDatasetStats.edge_ai_labels ?? []),
+        ...Object.keys(mockStudioDatasetStats.by_label),
+        'moonwalk',
+      ]).size;
+
+      expect(component.availableActivities().length).toBe(expectedUniqueCount);
+      expect(component.availableActivities().some((a) => a.id === 'moonwalk')).toBeTrue();
+
+      const toggleBtn = compiled.querySelector(
+        '[data-testid="studio-toggle-all-activities"]'
+      ) as HTMLButtonElement;
+      expect(toggleBtn).toBeTruthy();
+      expect(toggleBtn.textContent).toContain(String(component.availableActivities().length));
+
+      toggleBtn.click();
+      fixture.detectChanges();
+
+      expect(component.showAllActivities()).toBeTrue();
+      expect(compiled.querySelectorAll('app-studio-activity-card').length).toBe(
+        component.availableActivities().length
+      );
+      expect(compiled.textContent).toContain('moonwalk');
+
+      toggleBtn.click();
+      fixture.detectChanges();
+
+      expect(component.showAllActivities()).toBeFalse();
+      expect(compiled.querySelectorAll('app-studio-activity-card').length).toBe(
+        component.defaultVisibleActivitiesCount
+      );
     });
   });
 });

@@ -113,6 +113,11 @@ export class StudioComponent implements OnInit, OnDestroy {
   readonly show3dViewer = this.store.show3dViewer;
 
   readonly targetPerClass = this.store.targetPerClass;
+  readonly defaultVisibleActivitiesCount = this.store.defaultVisibleActivitiesCount;
+  readonly showAllActivities = this.store.showAllActivities;
+  readonly availableActivities = this.store.availableActivities;
+  readonly visibleActivities = this.store.visibleActivities;
+  readonly hiddenActivitiesCount = this.store.hiddenActivitiesCount;
   readonly datasetStats = this.store.datasetStats;
   readonly isLoadingStats = this.store.isLoadingStats;
   readonly classesReachingTarget = this.store.classesReachingTarget;
@@ -254,6 +259,10 @@ export class StudioComponent implements OnInit, OnDestroy {
 
   exportJson(): void {
     this.store.exportJson();
+  }
+
+  toggleShowAllActivities(): void {
+    this.store.toggleShowAllActivities();
   }
 
   resetToIdle(): void {

@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivityIconComponent } from '../../../shared/components/activity-icon/activity-icon.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isStandardStudioLabel } from '../../../models/studio.model';
 
 export interface StudioLabelItem {
   id: string;
@@ -29,6 +30,8 @@ export class StudioActivityCardComponent {
   @Output() selectActivity = new EventEmitter<string>();
   @Output() filterValidated = new EventEmitter<{ event: MouseEvent; labelId: string }>();
   @Output() filterPending = new EventEmitter<{ event: MouseEvent; labelId: string }>();
+
+  readonly isStandardStudioLabel = isStandardStudioLabel;
 
   onSelect(): void {
     this.selectActivity.emit(this.label.id);

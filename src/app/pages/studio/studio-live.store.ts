@@ -12,7 +12,10 @@ import { exportSessionToJson } from '../../core/utils/export.utils';
 import { getDeviceDisplayName, isDeviceOnline } from '../../shared/formatters/device.formatters';
 import { getStudioLabelDisplayName } from '../../shared/formatters/studio-session.formatters';
 import {
+  CUSTOM_LABEL_BADGE_CLASS,
+  CUSTOM_LABEL_ICON,
   PREDEFINED_LABELS,
+  PredefinedLabel,
   SELECTED_DEVICE_STORAGE_KEY,
   isCustomStudioLabel,
 } from '../../models/studio.model';
@@ -29,7 +32,9 @@ export class StudioLiveStore {
   readonly translation = inject(TranslationService);
 
   readonly predefinedLabels = PREDEFINED_LABELS;
+  readonly defaultVisibleActivitiesCount = 9;
   readonly targetPerClass = 25;
+  readonly showAllActivities = signal<boolean>(false);
 
   /** List of all footwear devices provisioned in the user's account. */
   readonly devices = signal<DeviceResponse[]>([]);
@@ -111,9 +116,53 @@ export class StudioLiveStore {
   });
   readonly isLoadingStats = signal<boolean>(false);
 
+  readonly availableActivities = computed<PredefinedLabel[]>(() => {
+    const stats = this.datasetStats();
+    const knownIds = new Set(this.predefinedLabels.map((l) => l.id));
+    const extraIds = new Set<string>();
+
+    for (const lbl of stats.edge_ai_labels ?? []) {
+      const normalized = lbl?.trim();
+      if (normalized && !knownIds.has(normalized)) {
+        extraIds.add(normalized);
+      }
+    }
+    for (const lbl of Object.keys(stats.by_label ?? {})) {
+      const normalized = lbl?.trim();
+      if (normalized && !knownIds.has(normalized)) {
+        extraIds.add(normalized);
+      }
+    }
+
+    const extraActivities: PredefinedLabel[] = Array.from(extraIds)
+      .sort((a, b) => a.localeCompare(b))
+      .map((id) => ({
+        id,
+        name: this.getLabelDisplayName(id),
+        icon: CUSTOM_LABEL_ICON,
+        description: '',
+        badgeColor: CUSTOM_LABEL_BADGE_CLASS,
+      }));
+
+    return [...this.predefinedLabels, ...extraActivities];
+  });
+
+  readonly visibleActivities = computed<PredefinedLabel[]>(() => {
+    const all = this.availableActivities();
+    return this.showAllActivities() ? all : all.slice(0, this.defaultVisibleActivitiesCount);
+  });
+
+  readonly hiddenActivitiesCount = computed<number>(() => {
+    return Math.max(0, this.availableActivities().length - this.visibleActivities().length);
+  });
+
+  toggleShowAllActivities(): void {
+    this.showAllActivities.update((current) => !current);
+  }
+
   readonly classesReachingTarget = computed(() => {
     const stats = this.datasetStats();
-    return this.predefinedLabels.filter(
+    return this.availableActivities().filter(
       (l) => (stats.by_label[l.id] ?? 0) >= this.targetPerClass
     ).length;
   });

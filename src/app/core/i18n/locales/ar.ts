@@ -282,6 +282,8 @@ export const ar = {
     locked_tooltip: 'مغلق أثناء عملية التسجيل',
     step1_title: '1. اختيار الحركة أو السيناريو',
     step1_desc: 'اختر نوع النشاط أو حادث السقوط المحاكى لتصنيف التسجيل في قاعدة البيانات.',
+    show_all_activities: 'عرض جميع الأنشطة ({count}) (+{hidden} إضافية)',
+    show_fewer_activities: 'عرض أنشطة أقل',
     custom_label: 'نشاط مخصص',
     custom_label_desc: 'حركة حرة أو سيناريو محدد',
     custom_label_placeholder: 'مثال: رقص، دوران_سريع، قفز...',

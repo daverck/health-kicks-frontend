@@ -49,8 +49,13 @@
   >
     <app-activity-icon [activityId]="label.id" [size]="28" />
   </div>
-  <span class="mt-2 text-sm font-semibold">{{ 'studio.labels.' + label.id | translate }}</span>
-  <span class="mt-0.5 text-[11px] text-gray-400">{{ 'studio.labels.' + label.id + '_desc' | translate }}</span>
+  @if (isStandardStudioLabel(label.id)) {
+    <span class="mt-2 text-sm font-semibold">{{ 'studio.labels.' + label.id | translate }}</span>
+    <span class="mt-0.5 text-[11px] text-gray-400">{{ 'studio.labels.' + label.id + '_desc' | translate }}</span>
+  } @else {
+    <span class="mt-2 text-sm font-semibold">{{ label.name }}</span>
+    <span class="mt-0.5 text-[11px] text-gray-400">{{ 'studio.custom_label_experimental_badge' | translate }}</span>
+  }
 
   <!-- Explicit exact capture count chip with validated / pending breakdown and clickable redirection -->
   <div

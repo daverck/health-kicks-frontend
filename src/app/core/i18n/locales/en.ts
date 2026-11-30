@@ -466,6 +466,8 @@ export const en = {
     locked_tooltip: 'Locked during capture',
     step1_title: '1. Select Movement / Scenario',
     step1_desc: 'Choose the simulated activity or incident type to tag the telemetry recording in the database.',
+    show_all_activities: 'Show all {count} activities (+{hidden} more)',
+    show_fewer_activities: 'Show fewer activities',
     custom_label: 'Custom Activity',
     custom_label_desc: 'Free-form motion or specific scenario',
     custom_label_placeholder: 'e.g. dance, quick_turn, jump...',

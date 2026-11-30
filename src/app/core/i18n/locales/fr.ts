@@ -434,6 +434,8 @@ export const fr = {
     locked_tooltip: 'Verrouillé pendant la capture',
     step1_title: '1. Sélection du mouvement / scénario',
     step1_desc: 'Choisissez le type d’activité ou d’incident simulé pour étiqueter l’enregistrement dans la base télémétrique.',
+    show_all_activities: 'Afficher les {count} activités (+{hidden} autres)',
+    show_fewer_activities: 'Afficher moins d’activités',
     custom_label: 'Label personnalisé',
     custom_label_desc: 'Mouvement libre ou incident spécifique',
     custom_label_placeholder: 'ex: danse, pivot_rapide, saut...',
