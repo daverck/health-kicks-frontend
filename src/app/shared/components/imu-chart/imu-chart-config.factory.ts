@@ -50,6 +50,13 @@ export interface ImuCursorPluginState {
   trimStartTimeSec: number | null;
   trimEndTimeSec: number | null;
   playbackTimeSec: number | null;
+  isDraggingTrim?: boolean;
+}
+
+export interface ImuChartLabels {
+  xAxisTitle?: string;
+  yAccelTitle?: string;
+  yGyroTitle?: string;
 }
 
 export interface ImuAccelVisibility {
@@ -176,17 +183,22 @@ export function createPlaybackCursorPlugin(
             ctx.stroke();
           }
         } else {
-          ctx.beginPath();
-          ctx.arc(xPixel, yScale.top - 4, 4, 0, 2 * Math.PI);
-          ctx.fillStyle = color;
-          ctx.fill();
+          const playbackRadius = 4;
+          for (const yCenter of [yScale.top - playbackRadius, yScale.bottom + playbackRadius]) {
+            ctx.beginPath();
+            ctx.arc(xPixel, yCenter, playbackRadius, 0, 2 * Math.PI);
+            ctx.fillStyle = color;
+            ctx.fill();
+          }
         }
         ctx.restore();
       };
 
       drawMarker(state.trimStartTimeSec, '#059669', 2.5, [], true);
       drawMarker(state.trimEndTimeSec, '#e11d48', 2.5, [], true);
-      drawMarker(state.playbackTimeSec, '#0284c7', 1.5, [4, 4], false);
+      if (!state.isDraggingTrim) {
+        drawMarker(state.playbackTimeSec, '#0284c7', 1.5, [4, 4], false);
+      }
     },
   };
 }
@@ -194,7 +206,7 @@ export function createPlaybackCursorPlugin(
 /**
  * Creates common Chart.js options shared across Accelerometer and Gyroscope charts.
  */
-function createCommonOptions(callbacks: ImuChartCallbacks) {
+function createCommonOptions(callbacks: ImuChartCallbacks, labels?: ImuChartLabels) {
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -203,6 +215,7 @@ function createCommonOptions(callbacks: ImuChartCallbacks) {
       padding: {
         left: 10,
         right: 12,
+        top: 8,
       },
     },
     elements: {
@@ -234,22 +247,7 @@ function createCommonOptions(callbacks: ImuChartCallbacks) {
     },
     plugins: {
       legend: {
-        position: 'top' as const,
-        labels: {
-          boxWidth: 12,
-          boxHeight: 12,
-          font: { size: 12 },
-        },
-        onClick: (_e: unknown, legendItem: { datasetIndex?: number }, legend: { chart: Chart }) => {
-          const index = legendItem.datasetIndex;
-          if (index === undefined) return;
-          const chart = legend.chart;
-          const isVisible = chart.isDatasetVisible(index);
-          chart.setDatasetVisibility(index, !isVisible);
-          chart.update();
-
-          callbacks.onLegendClick?.(chart, index, !isVisible);
-        },
+        display: false,
       },
       tooltip: {
         callbacks: {
@@ -266,7 +264,7 @@ function createCommonOptions(callbacks: ImuChartCallbacks) {
         bounds: 'data' as const,
         title: {
           display: true,
-          text: 'Temps écoulé (s)',
+          text: labels?.xAxisTitle ?? 'Elapsed time (s)',
           font: { size: 11 },
         },
         ticks: {
@@ -285,9 +283,10 @@ export function createAccelChartConfig(
   series: Pick<ImuSeriesData, 'dataAx' | 'dataAy' | 'dataAz' | 'dataMag'>,
   visibility: ImuAccelVisibility,
   cursorPlugin: Plugin<'line'>,
-  callbacks: ImuChartCallbacks
+  callbacks: ImuChartCallbacks,
+  labels?: ImuChartLabels
 ): ChartConfiguration<'line'> {
-  const common = createCommonOptions(callbacks);
+  const common = createCommonOptions(callbacks, labels);
   return {
     type: 'line',
     data: {
@@ -331,7 +330,7 @@ export function createAccelChartConfig(
           type: 'linear',
           title: {
             display: true,
-            text: 'Accélération (g)',
+            text: labels?.yAccelTitle ?? 'Acceleration (g)',
             font: { size: 11 },
           },
         },
@@ -348,9 +347,10 @@ export function createGyroChartConfig(
   series: Pick<ImuSeriesData, 'dataGx' | 'dataGy' | 'dataGz'>,
   visibility: ImuGyroVisibility,
   cursorPlugin: Plugin<'line'>,
-  callbacks: ImuChartCallbacks
+  callbacks: ImuChartCallbacks,
+  labels?: ImuChartLabels
 ): ChartConfiguration<'line'> {
-  const common = createCommonOptions(callbacks);
+  const common = createCommonOptions(callbacks, labels);
   return {
     type: 'line',
     data: {
@@ -386,7 +386,7 @@ export function createGyroChartConfig(
           type: 'linear',
           title: {
             display: true,
-            text: 'Vitesse angulaire (rad/s)',
+            text: labels?.yGyroTitle ?? 'Angular velocity (rad/s)',
             font: { size: 11 },
           },
         },

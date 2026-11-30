@@ -190,6 +190,56 @@ describe('ImuChartConfigFactory', () => {
       expect(arcSpy).toHaveBeenCalledWith(500, 14.5, 5.5, 0, 2 * Math.PI);
       expect(arcSpy).toHaveBeenCalledWith(500, 205.5, 5.5, 0, 2 * Math.PI);
     });
+
+    it('should draw symmetrical top and bottom playback circles and hide playback cursor while dragging trim', () => {
+      const arcSpy = vi.fn();
+      const mockCtx = {
+        save: vi.fn(),
+        restore: vi.fn(),
+        beginPath: vi.fn(),
+        moveTo: vi.fn(),
+        lineTo: vi.fn(),
+        setLineDash: vi.fn(),
+        stroke: vi.fn(),
+        arc: arcSpy,
+        fill: vi.fn(),
+        fillRect: vi.fn(),
+      } as unknown as CanvasRenderingContext2D;
+
+      let isDraggingTrim = false;
+      const plugin = createPlaybackCursorPlugin(() => ({
+        trimSelectionEnabled: true,
+        trimStartTimeSec: 0,
+        trimEndTimeSec: 4.0,
+        playbackTimeSec: 2.0,
+        isDraggingTrim,
+      }));
+
+      const mockChart = {
+        scales: {
+          x: {
+            left: 0,
+            right: 500,
+            getPixelForValue: vi.fn((val: number) => val * 100),
+          },
+          y: {
+            top: 20,
+            bottom: 200,
+          },
+        },
+        ctx: mockCtx,
+      } as unknown as Chart;
+
+      (plugin.afterDraw as any)(mockChart);
+      expect(arcSpy).toHaveBeenCalledWith(200, 16, 4, 0, 2 * Math.PI);
+      expect(arcSpy).toHaveBeenCalledWith(200, 204, 4, 0, 2 * Math.PI);
+
+      arcSpy.mockClear();
+      isDraggingTrim = true;
+      (plugin.afterDraw as any)(mockChart);
+      expect(arcSpy).not.toHaveBeenCalledWith(200, 16, 4, 0, 2 * Math.PI);
+      expect(arcSpy).not.toHaveBeenCalledWith(200, 204, 4, 0, 2 * Math.PI);
+    });
   });
 
   describe('createAccelChartConfig', () => {
@@ -222,8 +272,9 @@ describe('ImuChartConfigFactory', () => {
       expect(mag.label).toBe('Magnitude (g)');
       expect(mag.hidden).toBe(true);
 
-      expect((config.options?.scales as any)?.y?.title?.text).toBe('Accélération (g)');
+      expect((config.options?.scales as any)?.y?.title?.text).toBe('Acceleration (g)');
       expect((config.options?.scales as any)?.x?.bounds).toBe('data');
+      expect((config.options?.plugins as any)?.legend?.display).toBe(false);
       expect((config.options?.layout as any)?.padding?.right).toBeGreaterThanOrEqual(12);
       expect((config.options?.layout as any)?.padding?.left).toBeGreaterThanOrEqual(10);
     });
@@ -257,7 +308,8 @@ describe('ImuChartConfigFactory', () => {
       expect(gz.label).toBe('GZ (rad/s)');
       expect(gz.hidden).toBe(true);
 
-      expect((config.options?.scales as any)?.y?.title?.text).toBe('Vitesse angulaire (rad/s)');
+      expect((config.options?.scales as any)?.y?.title?.text).toBe('Angular velocity (rad/s)');
+      expect((config.options?.plugins as any)?.legend?.display).toBe(false);
     });
   });
 
@@ -319,7 +371,7 @@ describe('ImuChartConfigFactory', () => {
       expect(onTimeSelected).not.toHaveBeenCalled();
     });
 
-    it('should trigger onLegendClick when legend item is clicked', () => {
+    it('should apply custom translated axis labels when provided', () => {
       const series = extractImuSeriesData(mockReadings);
       const cursorPlugin = createPlaybackCursorPlugin(() => ({
         trimSelectionEnabled: false,
@@ -327,33 +379,17 @@ describe('ImuChartConfigFactory', () => {
         trimEndTimeSec: null,
         playbackTimeSec: null,
       }));
-      const onLegendClick = vi.fn();
 
       const config = createAccelChartConfig(
         series,
         { showAx: true, showAy: true, showAz: true, showMag: true },
         cursorPlugin,
-        { onLegendClick }
+        {},
+        { xAxisTitle: 'Temps écoulé (s)', yAccelTitle: 'Accélération (g)' }
       );
 
-      const isDatasetVisibleSpy = vi.fn(() => true);
-      const setDatasetVisibilitySpy = vi.fn();
-      const updateSpy = vi.fn();
-
-      const mockChart = {
-        isDatasetVisible: isDatasetVisibleSpy,
-        setDatasetVisibility: setDatasetVisibilitySpy,
-        update: updateSpy,
-      } as unknown as Chart;
-
-      const legendOnClick = (config.options?.plugins?.legend as any)?.onClick;
-      expect(typeof legendOnClick).toBe('function');
-
-      legendOnClick({}, { datasetIndex: 1 }, { chart: mockChart });
-
-      expect(setDatasetVisibilitySpy).toHaveBeenCalledWith(1, false);
-      expect(updateSpy).toHaveBeenCalled();
-      expect(onLegendClick).toHaveBeenCalledWith(mockChart, 1, false);
+      expect((config.options?.scales as any)?.x?.title?.text).toBe('Temps écoulé (s)');
+      expect((config.options?.scales as any)?.y?.title?.text).toBe('Accélération (g)');
     });
   });
 });

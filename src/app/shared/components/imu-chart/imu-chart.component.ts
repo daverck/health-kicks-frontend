@@ -10,10 +10,13 @@ import {
   ViewChild,
   ChangeDetectionStrategy,
   signal,
+  inject,
+  effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js';
 import { ImuReading } from '../../../models/telemetry.models';
+import { TranslationService } from '../../../core/services/translation.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import {
   extractImuSeriesData,
@@ -42,6 +45,8 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   @ViewChild('accelCanvas') private accelCanvasRef?: ElementRef<HTMLCanvasElement>;
   @ViewChild('gyroCanvas') private gyroCanvasRef?: ElementRef<HTMLCanvasElement>;
 
+  private readonly translation = inject(TranslationService);
+
   private chartAccel: Chart | null = null;
   private chartGyro: Chart | null = null;
   private activeTrimHandle: 'start' | 'end' | null = null;
@@ -62,6 +67,52 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   readonly showGx = signal<boolean>(true);
   readonly showGy = signal<boolean>(true);
   readonly showGz = signal<boolean>(true);
+
+  constructor() {
+    effect(() => {
+      // Re-apply translated axis titles whenever language changes
+      if (typeof this.translation?.currentLang === 'function') {
+        this.translation.currentLang();
+      }
+      this.updateAxisTitles();
+    });
+  }
+
+  private translateOrFallback(key: string, fallback: string): string {
+    return typeof this.translation?.translate === 'function'
+      ? this.translation.translate(key)
+      : fallback;
+  }
+
+  private updateAxisTitles(): void {
+    const xTitle = this.translateOrFallback('imu_chart.x_axis_title', 'Elapsed time (s)');
+    if (this.chartAccel?.options.scales?.['x']) {
+      (this.chartAccel.options.scales['x'] as { title?: { display?: boolean; text?: string } }).title = {
+        display: true,
+        text: xTitle,
+      };
+      if (this.chartAccel.options.scales['y']) {
+        (this.chartAccel.options.scales['y'] as { title?: { display?: boolean; text?: string } }).title = {
+          display: true,
+          text: this.translateOrFallback('imu_chart.y_accel_title', 'Acceleration (g)'),
+        };
+      }
+      this.chartAccel.update('none');
+    }
+    if (this.chartGyro?.options.scales?.['x']) {
+      (this.chartGyro.options.scales['x'] as { title?: { display?: boolean; text?: string } }).title = {
+        display: true,
+        text: xTitle,
+      };
+      if (this.chartGyro.options.scales['y']) {
+        (this.chartGyro.options.scales['y'] as { title?: { display?: boolean; text?: string } }).title = {
+          display: true,
+          text: this.translateOrFallback('imu_chart.y_gyro_title', 'Angular velocity (rad/s)'),
+        };
+      }
+      this.chartGyro.update('none');
+    }
+  }
 
   toggleIsbGuide(): void {
     this.showIsbGuide.update((v) => !v);
@@ -211,6 +262,7 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
       trimStartTimeSec: this.trimStartTimeSec,
       trimEndTimeSec: this.trimEndTimeSec,
       playbackTimeSec: this.playbackTimeSec,
+      isDraggingTrim: this.activeTrimHandle !== null,
     }));
 
     const callbacks = {
@@ -238,6 +290,12 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
       },
     };
 
+    const labels = {
+      xAxisTitle: this.translateOrFallback('imu_chart.x_axis_title', 'Elapsed time (s)'),
+      yAccelTitle: this.translateOrFallback('imu_chart.y_accel_title', 'Acceleration (g)'),
+      yGyroTitle: this.translateOrFallback('imu_chart.y_gyro_title', 'Angular velocity (rad/s)'),
+    };
+
     const accelConfig = createAccelChartConfig(
       series,
       {
@@ -247,7 +305,8 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
         showMag: this.showMag(),
       },
       cursorPlugin,
-      callbacks
+      callbacks,
+      labels
     );
 
     const gyroConfig = createGyroChartConfig(
@@ -258,7 +317,8 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
         showGz: this.showGz(),
       },
       cursorPlugin,
-      callbacks
+      callbacks,
+      labels
     );
 
     this.chartAccel = new Chart(this.accelCanvasRef.nativeElement, accelConfig);
@@ -310,7 +370,8 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
         chart.options.plugins.tooltip.enabled = false;
       }
       chart.tooltip?.setActiveElements([], { x: 0, y: 0 });
-      chart.update('none');
+      this.chartAccel?.update('none');
+      this.chartGyro?.update('none');
       if (typeof canvas.setPointerCapture === 'function') {
         canvas.setPointerCapture(event.pointerId);
       }
@@ -353,7 +414,8 @@ export class ImuChartComponent implements AfterViewInit, OnChanges, OnDestroy {
         if (chart.options.plugins?.tooltip) {
           chart.options.plugins.tooltip.enabled = tooltipEnabledBeforeTrimDrag;
         }
-        chart.update('none');
+        this.chartAccel?.update('none');
+        this.chartGyro?.update('none');
         canvas.style.cursor = '';
       }
     };
