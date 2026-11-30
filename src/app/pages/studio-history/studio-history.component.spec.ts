@@ -1122,8 +1122,9 @@ describe('StudioHistoryComponent', () => {
     expect(mobileCustomBadge?.textContent).toContain('🧪');
 
     const tableCustomBadge = compiled.querySelector('[data-testid="table-row-custom-badge"]');
-    expect(tableCustomBadge).toBeTruthy();
-    expect(tableCustomBadge?.textContent).toContain('🧪');
+    expect(tableCustomBadge).toBeFalsy();
+    const tableResearchBadge = compiled.querySelector('[data-testid="table-badge-research"]');
+    expect(tableResearchBadge).toBeTruthy();
   });
 });
 
